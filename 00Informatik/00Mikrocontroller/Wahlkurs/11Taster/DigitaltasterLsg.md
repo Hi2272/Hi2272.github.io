@@ -31,7 +31,7 @@ Als nächstes bauen wir den Taster in unseren Sketch ein:
 ```C++
 bool zustand=LOW;
 int taster=2;
-int ledPin=6
+int ledPin=9;
 
 void setup() {
   pinMode(ledPin, OUTPUT);
@@ -47,7 +47,7 @@ void loop() {
     } else {
         zustand=LOW;
     }
-   digitalWrite(6, zustand); // ein
+   digitalWrite(ledPin, zustand); // ein
    delay(1000);
   }  
   delay(1);

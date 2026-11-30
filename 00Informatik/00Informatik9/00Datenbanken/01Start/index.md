@@ -14,3 +14,12 @@ Notiere den SQL-Befehl, um **nur die Attribute Bild und Preis aller Artikel** de
 Wähle im User-Frontend wieder alle Attribute aus und filtere die Suchergebnisse so, dass nur Hosen angezeigt werden.  
 Notiere den SQL-Befehl mit dem **alle Attribute der Artikel von der Art Hose** angezeigt werden.
 
+## Weitere Beispiele
+1. Alle Attribute von allen Hosen, die weniger als 100 EUR kosten
+
+2. Alle Attribute von allen grünen T-Shirts.
+
+3. Alle Attribute von allen Kleidungsstücken für Damen, die mehr als 100 EUR kosten.
+
+4. Nur das Bild und den Preis von allen grünen Hosen.
+   

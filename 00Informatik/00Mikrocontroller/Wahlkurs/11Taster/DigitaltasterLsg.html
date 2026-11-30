@@ -166,9 +166,9 @@
 <p>Als nächstes bauen wir den Taster in unseren Sketch ein:</p>
 <pre><code class="language-C++"><span class="hljs-type">bool</span> zustand=LOW;
 <span class="hljs-type">int</span> taster=<span class="hljs-number">2</span>;
-<span class="hljs-type">int</span> ledPin=<span class="hljs-number">6</span>
+<span class="hljs-type">int</span> ledPin=<span class="hljs-number">9</span>;
 
-<span class="hljs-type">void</span> <span class="hljs-built_in">setup</span>() {
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setup</span><span class="hljs-params">()</span> </span>{
   <span class="hljs-built_in">pinMode</span>(ledPin, OUTPUT);
   <span class="hljs-built_in">digitalWrite</span>(ledPin,LOW);  <span class="hljs-comment">// aus</span>
   
@@ -182,7 +182,7 @@
     } <span class="hljs-keyword">else</span> {
         zustand=LOW;
     }
-   <span class="hljs-built_in">digitalWrite</span>(<span class="hljs-number">6</span>, zustand); <span class="hljs-comment">// ein</span>
+   <span class="hljs-built_in">digitalWrite</span>(ledPin, zustand); <span class="hljs-comment">// ein</span>
    <span class="hljs-built_in">delay</span>(<span class="hljs-number">1000</span>);
   }  
   <span class="hljs-built_in">delay</span>(<span class="hljs-number">1</span>);
