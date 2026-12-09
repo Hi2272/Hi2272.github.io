@@ -11,40 +11,18 @@
     <key>URLFilterEnableContentFilter</key>
     <false/>
 
-<key>URLFilterRules</key>
-<array>
-    <dict>
-        <key>active</key>
-        <true/>
-        <key>action</key>
-        <integer>1</integer>
-        <key>expression</key>
-        <string>^https://hi2272\.github\.io/00Informatik/00Informatik6/Punktnotation/index\.html$</string>
-        <key>regex</key>
-        <true/>
-    </dict>
-    <dict>
-        <key>active</key>
-        <true/>
-        <key>action</key>
-        <integer>1</integer>
-        <key>expression</key>
-        <string>^https://learningapps\.org/view34317198$</string>
-        <key>regex</key>
-        <true/>
-    </dict>
-    <dict>
-        <key>active</key>
-        <true/>
-        <key>action</key>
-        <integer>1</integer>
-        <key>expression</key>
-        <string>^https://learningapps\.org/watch\?app=14045032$</string>
-        <key>regex</key>
-        <true/>
-    </dict>
-</array>
-
-
+    <key>URLFilterRules</key>
+    <array>
+        <dict>
+            <key>active</key>
+            <true/>
+            <key>action</key>
+            <integer>1</integer>
+            <key>expression</key>
+            <string>^https://hi2272\.github\.io(?:[/?#].*)?$</string>
+            <key>regex</key>
+            <true/>
+        </dict>
+    </array>
 </dict>
 </plist>
