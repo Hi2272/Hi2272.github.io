@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>startURL</key>
+    <string>https://hi2272.github.io/00Informatik/index.html</string>
+
+    <key>URLFilterEnable</key>
+    <true/>
+
+    <key>URLFilterEnableContentFilter</key>
+    <false/>
+
+<key>URLFilterRules</key>
+<array>
+    <dict>
+        <key>active</key>
+        <true/>
+        <key>action</key>
+        <integer>1</integer>
+        <key>expression</key>
+        <string>^https://hi2272\.github\.io/00Informatik/00Informatik6/Punktnotation/index\.html$</string>
+        <key>regex</key>
+        <true/>
+    </dict>
+    <dict>
+        <key>active</key>
+        <true/>
+        <key>action</key>
+        <integer>1</integer>
+        <key>expression</key>
+        <string>^https://learningapps\.org/view34317198$</string>
+        <key>regex</key>
+        <true/>
+    </dict>
+    <dict>
+        <key>active</key>
+        <true/>
+        <key>action</key>
+        <integer>1</integer>
+        <key>expression</key>
+        <string>^https://learningapps\.org/watch\?app=14045032$</string>
+        <key>regex</key>
+        <true/>
+    </dict>
+</array>
+
+
+</dict>
+</plist>
