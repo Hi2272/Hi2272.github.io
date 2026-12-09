@@ -5,6 +5,9 @@
     <key>startURL</key>
     <string>https://hi2272.github.io/00Informatik/index.html</string>
 
+    <key>allowBrowsingBackForward</key>
+    <true/>
+
     <key>URLFilterEnable</key>
     <true/>
 
