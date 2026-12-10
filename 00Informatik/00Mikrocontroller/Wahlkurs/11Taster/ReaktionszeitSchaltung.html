@@ -143,52 +143,96 @@
 <h2 id="schaltung">Schaltung</h2>
 <p><img src="2FarbLEDTaster.png" alt="alt text"></p>
 <h2 id="code">Code</h2>
-<pre><code class="language-C++"><span class="hljs-type">int</span> rot=<span class="hljs-number">2</span>;
-<span class="hljs-type">int</span> gruen=<span class="hljs-number">3</span>;
-<span class="hljs-type">int</span> taster=<span class="hljs-number">6</span>;
-<span class="hljs-type">int</span> zeit=<span class="hljs-number">0</span>;
+<h3 id="variable-definieren">Variable definieren</h3>
+<p>Definiere eine Variable <strong>zeit</strong> vom Typ <strong>long</strong>.</p>
+<pre><code class="language-C++"><span class="hljs-type">long</span> zeit;
 
 <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setup</span><span class="hljs-params">()</span></span>{
-    <span class="hljs-built_in">pinMode</span>(rot,OUTPUT);
-    <span class="hljs-built_in">pinMode</span>(gruen,OUTPUT);
-    <span class="hljs-built_in">pinMode</span>(taster,INPUT);
-    <span class="hljs-built_in">digitalWrite</span>(gruen,HIGH);
-    <span class="hljs-built_in">digitalWrite</span>(rot,LOW);
-    Serial.<span class="hljs-built_in">begin</span>(<span class="hljs-number">9600</span>);
+
 }
 
 <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">loop</span><span class="hljs-params">()</span></span>{
-    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">digitalRead</span>(taster)==LOW){
-        <span class="hljs-built_in">delay</span>(<span class="hljs-number">1</span>);
-    }
-    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">digitalRead</span>(taster)==HIGH){
-        <span class="hljs-built_in">delay</span>(<span class="hljs-number">1</span>);
-    }
 
-    zeit=<span class="hljs-built_in">millis</span>()+Random...
-    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">millis</span>()&lt;zeit){
-        <span class="hljs-built_in">delay</span>(<span class="hljs-number">1</span>);
-    }
-    <span class="hljs-built_in">digitalWrite</span>(gruen,LOW);
-    <span class="hljs-built_in">digitalWrite</span>(rot,HIGH);
-    zeit=<span class="hljs-built_in">millis</span>();
-    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">digitalRead</span>(taster)==LOW){
-        <span class="hljs-built_in">delay</span>(<span class="hljs-number">1</span>);
-    }
-    zeit=<span class="hljs-built_in">millis</span>()-zeit;
-    Serial.<span class="hljs-built_in">println</span>(<span class="hljs-string">&quot;Reaktionszeit&quot;</span>+<span class="hljs-built_in">String</span>(zeit)+<span class="hljs-string">&quot; ms.&quot;</span>);
-    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">digitalRead</span>(taster)==HIGH){
-        <span class="hljs-built_in">delay</span>(<span class="hljs-number">1</span>);
+}
+</code></pre>
+<h3 id="setup">setup()</h3>
+<p>Setze den pinMode der beiden LED-Pins (Pin 10 und 11) als Ausgang (OUTPUT) und des Taster-Pins (Pin 6) als Eingang (INPUT).</p>
+<p>Schalte den LED-Pin 11 LOW und den LED-Pin 10 HIGH.</p>
+<p><strong>Teste dein Programm:</strong><br>
+Jetzt muss die rote LED leuchten.</p>
+<h3 id="loop">loop()</h3>
+<pre><code class="language-C++"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">loop</span><span class="hljs-params">()</span></span>{
+    <span class="hljs-keyword">if</span> (<span class="hljs-built_in">digitalRead</span>(<span class="hljs-number">6</span>)==HIGH){
+        <span class="hljs-keyword">while</span> (<span class="hljs-built_in">digitalRead</span>(<span class="hljs-number">6</span>)==HIGH){
+            <span class="hljs-built_in">delay</span>(<span class="hljs-number">1</span>);
+        }
+        <span class="hljs-built_in">digitalWrite</span>(<span class="hljs-number">10</span>,LOW);
+        <span class="hljs-built_in">digitalWrite</span>(<span class="hljs-number">11</span>,HIGH);
+        zeit = <span class="hljs-built_in">millis</span>()+<span class="hljs-number">2000</span>+<span class="hljs-built_in">random</span>(<span class="hljs-number">3000</span>);
+        <span class="hljs-keyword">while</span> (<span class="hljs-built_in">millis</span>()&lt;zeit){
+            <span class="hljs-built_in">delay</span>(<span class="hljs-number">1</span>);
+        }
+        <span class="hljs-built_in">digitalWrite</span>(<span class="hljs-number">10</span>,HIGH);
+        <span class="hljs-built_in">digitalWrite</span>(<span class="hljs-number">11</span>,LOW);
     }
 }
 </code></pre>
 <h3 id="erläuterungen-zum-code">Erläuterungen zum Code</h3>
-<h4 id="serialbegin9600">Serial.begin(9600);</h4>
-<p>Startet die Serielle Schnittstelle mit einer Datenrate von 9600 Baud.<br>
-Damit können Texte über das USB-Kabel an den Computer geschickt werden und im Seriellen Monitor dargestellt werden.</p>
-<h4 id="serialprintlnreaktionszeitstringzeit-ms">Serial.println(&quot;Reaktionszeit&quot;+String(zeit)+&quot; ms.&quot;);</h4>
-<p>Mit diesem Befehl wird die Reaktionszeit am Computer dargestellt.</p>
-<h4 id=""></h4>
+<p>Wenn der Taster gedrückt wurde, wird...</p>
+<ol>
+<li>solange gewartet, bis er wieder losgelassen ist.</li>
+<li>die LED von rot auf grün geschaltet.</li>
+<li>ein zufälliger (<strong>random</strong>) Zeitpunkt gewählt, der von jetzt (<strong>millis()</strong>) mindestens 2 Sekunden (<strong>+2000</strong>) und höchstens 5 Sekunden entfernt ist.<br>
+<strong>random(3000)</strong> liefert eine Zufallszahl zwischen 0 und 3000.</li>
+<li>solange gewartet, bis dieser Zeitpunkt erreicht ist.</li>
+<li>Die LED von grün auf rot geschaltet.</li>
+</ol>
+<h2 id="messung-der-reaktionszeit">Messung der Reaktionszeit</h2>
+<p>Wenn die LED rot wird, muss der Nutzer so schnell wie möglich auf den Taster drücken. Das System misst diese Reaktionszeit.</p>
+<p>Ergänze deine <strong>loop()</strong>-Methode um diese Zeilen:</p>
+<pre><code class="language-C++">    zeit=<span class="hljs-built_in">millis</span>();
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">digitalRead</span>(taster)==LOW){
+        <span class="hljs-built_in">delay</span>(<span class="hljs-number">1</span>);
+    }
+    zeit=<span class="hljs-built_in">millis</span>()-zeit;
+</code></pre>
+<h3 id="erläuterung-zum-code">Erläuterung zum Code</h3>
+<p>Wir speichern die aktuelle Zeit (<strong>millis()</strong>) in unserer Variable <strong>zeit</strong>.<br>
+Dann wartet das System solange, bis der Taster wieder gedrückt wurde.<br>
+Jetzt berechnet es die Zeitdifferenz, indem es von der aktuellen Zeit (<strong>millis()</strong>) die vorher gespeichert Zeit abzieht.</p>
+<h2 id="ausgabe-des-ergebnisses">Ausgabe des Ergebnisses</h2>
+<p>Das Ergebnis soll über den Seriellen Monitor am Computer angezeigt werden.<br>
+Ergänze deine <strong>setup()</strong>-Methode um diese Zeile:</p>
+<pre><code class="language-C++">Serial.<span class="hljs-built_in">begin</span>(<span class="hljs-number">9600</span>);
+</code></pre>
+<p>Damit schaltest du die Kommunikation zwischen dem Arduino und dem Computer über das USB-Kabel (Universal <strong>Serial</strong> Bus) ein und legst die Datenrate auf 9600 Baud fest. Pro Sekunde können damit 9600 Symbole übertragen werden.</p>
+<p>Um Text vom Arduino zum Computer zu senden, musst du am Ende der  <strong>loop()</strong>-Methode diese Zeilen einfügen:</p>
+<pre><code class="language-C++">Serial.<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Reaktionszeit: &quot;</span>);
+Serial.<span class="hljs-built_in">print</span>(zeit);
+Serial.<span class="hljs-built_in">println</span>(<span class="hljs-string">&quot; ms&quot;</span>);
+</code></pre>
+<p>Wenn du den Code hochgeladen hast, mussst du rechts oben in der Arduino-IDE den Seriellen Monitor einschalten:</p>
+<p>Die Ausgabe kann dann so aussehen:
+<strong>Reaktionzeit: 2403 ms</strong></p>
+<h3 id="erläuterungen-zum-code-1">Erläuterungen zum Code</h3>
+<p><strong>Serial.print()</strong> schreibt Zeichenketten oder die Werte von Variablen an die Serielle Schnittstelle.<br>
+<strong>Serial.println()</strong> fügt am Ende einen Zeilenumbruch ein.</p>
+<h2 id="zusatzaufgaben">Zusatzaufgaben</h2>
+<h3 id="weitere-textausgaben">Weitere Textausgaben</h3>
+<p>Beim Start soll das System den Text &quot;Reaktionstest - drücke die Taste&quot; ausgeben.</p>
+<p>Nach dem ersten Tastendruck soll der Text &quot;Drücke die Taste erneut, wenn die LED grün wird&quot; erscheinen.</p>
+<h3 id="methoden-für-die-led-farben">Methoden für die LED-Farben</h3>
+<p>Füge diese Methoden ein und verwende sie für den Farbwechsel der LEDs</p>
+<pre><code class="language-C++"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">rot</span><span class="hljs-params">()</span></span>{
+    <span class="hljs-built_in">digitalWrite</span>(<span class="hljs-number">10</span>,HIGH);
+    <span class="hljs-built_in">digitalWrite</span>(<span class="hljs-number">11</span>,LOW);
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">gruen</span><span class="hljs-params">()</span></span>{
+    <span class="hljs-built_in">digitalWrite</span>(<span class="hljs-number">10</span>,LOW);
+    <span class="hljs-built_in">digitalWrite</span>(<span class="hljs-number">11</span>,HIGH);
+}
+</code></pre>
 <p><a href="../index.html">zurück</a></p>
 
             
