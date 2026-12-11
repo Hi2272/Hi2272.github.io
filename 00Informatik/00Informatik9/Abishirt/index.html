@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>Klassenshirt Bestellung</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <h1 id="klassenshirt-bestellung">Klassenshirt Bestellung</h1>
+<p>Eine Schulklasse möchte Kleidungsstücke mit ihrem Schul- und Klassenlogo bestellen. Zu diesem Zweck hat sie eine Tabelle angelegt, auf der jedes Klassenmitglied seine Wünschen mit einem x kennzeichnen kann:</p>
+<table>
+<thead>
+<tr>
+<th>Namen</th>
+<th>T-Shirt</th>
+<th>Hoodie</th>
+<th>Cap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preis</td>
+<td>19,99</td>
+<td>39,99</td>
+<td>9,99</td>
+</tr>
+<tr>
+<td>Ahrens, Mia</td>
+<td>x</td>
+<td></td>
+<td>x</td>
+</tr>
+<tr>
+<td>Albrecht, Jonas</td>
+<td></td>
+<td>x</td>
+<td></td>
+</tr>
+<tr>
+<td>Bauer, Emma</td>
+<td>x</td>
+<td>x</td>
+<td></td>
+</tr>
+<tr>
+<td>Becker, Leon</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Bergmann, Lina</td>
+<td>x</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Brandt, Noah</td>
+<td></td>
+<td>x</td>
+<td>x</td>
+</tr>
+<tr>
+<td>Busch, Ella</td>
+<td>x</td>
+<td>x</td>
+<td></td>
+</tr>
+<tr>
+<td>Clausen, Finn</td>
+<td></td>
+<td></td>
+<td>x</td>
+</tr>
+<tr>
+<td>Dahl, Mila</td>
+<td>x</td>
+<td></td>
+<td>x</td>
+</tr>
+<tr>
+<td>Ebert, Paul</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Engel, Sophie</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+</tr>
+<tr>
+<td>Fischer, Ben</td>
+<td></td>
+<td>x</td>
+<td></td>
+</tr>
+<tr>
+<td>Frank, Clara</td>
+<td>x</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Graf, Emil</td>
+<td></td>
+<td>x</td>
+<td>x</td>
+</tr>
+<tr>
+<td>Hartmann, Amelie</td>
+<td>x</td>
+<td>x</td>
+<td></td>
+</tr>
+<tr>
+<td>Heinrich, Theo</td>
+<td></td>
+<td></td>
+<td>x</td>
+</tr>
+<tr>
+<td>Jung, Hannah</td>
+<td>x</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Kaiser, Elias</td>
+<td></td>
+<td>x</td>
+<td>x</td>
+</tr>
+<tr>
+<td>Keller, Marie</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+</tr>
+<tr>
+<td>Koch, Oskar</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Lange, Johanna</td>
+<td>x</td>
+<td></td>
+<td>x</td>
+</tr>
+<tr>
+<td>Lehmann, Luca</td>
+<td></td>
+<td>x</td>
+<td></td>
+</tr>
+<tr>
+<td>Maier, Greta</td>
+<td>x</td>
+<td>x</td>
+<td></td>
+</tr>
+<tr>
+<td>Neumann, David</td>
+<td></td>
+<td></td>
+<td>x</td>
+</tr>
+<tr>
+<td>Schneider, Frieda</td>
+<td></td>
+<td>x</td>
+<td></td>
+</tr>
+<tr>
+<td>Wagner, Mats</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="aufgabenstellung">Aufgabenstellung</h2>
+<ol>
+<li>Markiere die Tabelle, kopiere sie (Strg C) und füge sie in eine leere Excel-Tabelle ein (Zelle A1 anklicken, Strg V)</li>
+<li>Erstelle in Zelle E3 eine Funktion, die wenn in Zelle B3 ein &quot;x&quot; steht, den Preis von Zelle B2 anzeigt, sonst soll sie leer bleiben.<br>
+Wichtig: Die Funktion soll nach unten und nach rechts kopiert werden können. Verwende die passenden absoluten Bezüge.</li>
+<li>Kopiere diese Funktion in die Zellen F3 und G3.</li>
+<li>Erstelle in I3 eine Funktion, die den gesamten Preis berechnet, den die Person bezahlen muss. Wenn die Summe 0 ist, soll die Zelle leer bleiben.</li>
+<li>Kopiere die Zellen E3 bis I3 auf das gesamte Tabellenblatt.</li>
+<li>Markiere die Spalten B bis D und schalte über Daten.Filter einen Filter auf diese Spalten.<br>
+Experimentiere mit diesem Filter. Welchen Sinn haben gefilterte Listen.</li>
+<li>Füge einen Filter hinzu, mit dem du alle Schüler anzeigen kannst, die keine Kleidungsstücke bestellt haben.</li>
+<li>Füge in Zelle B30 diese Funktion ein: <strong>=ZÄHLENWENN(B3:B28,&quot;x&quot;)</strong></li>
+<li>Kopiere die Funktion in die Zellen C30 und D30 und erläutere ihre Sinn.</li>
+<li>Füge in die Zellen B29 eine Funktion ein, die den Inhalt von B1 anzeigt.</li>
+<li>Kopiere auch dieses Funktion in die Zellen C29 und D29.</li>
+</ol>
+
+            
+            
+        </body>
+        </html>

@@ -10,8 +10,8 @@
 | [Mikrocontroller](/00Informatik/00Mikrocontroller/Wahlkurs/index.html)
 | [Funktionale Modellierung](#funktionale-modellierung)
 | [Datenbanken](#datenbanken)
-| [Objektorientierung: 9.Klasse](#objektorientierte-programmierung)
-/ [10. Klasse](#java-in-der-10-klasse)
+| [9.Klasse](#informatik-9-klasse)
+| [10. Klasse](#java-in-der-10-klasse)
 | [Datenschutz](#datenschutz)
 | [11. Klasse](#informatik-11-klasse) |    
   
@@ -56,7 +56,8 @@
 
 [Quiz zum Internet](https://learningapps.org/watch?app=7741179)  
 [Internetknoten in Frankfurt](https://learningapps.org/7997886)  
-
+[Der Weg durchs Internet](https://inf-schule.de/kids/datennetze/aufbau-internet/dasNetz)  
+[Der Weg einer Nachricht](https://inf-schule.de/kids/datennetze/aufbau-internet/nachricht)  
 
 ## Hypertexte
 [Das Spukschloss - ein Hypertext](00Informatik7/Spukschloss/index.html)  
@@ -112,8 +113,14 @@
 [UND oder ODER](https://Hi2272.github.io/00Informatik/UNDoderODERneu/index.html)  
 [NICHT](https://Hi2272.github.io/00Informatik/NICHT/index.html)  
 [Wenn-Funktion](https://Hi2272.github.io/00Informatik/WennFunktion/index.html)  
-
+[Notenverwaltung](00Informatik9/Notenliste/index.html)      
+[Klassen-T-Shirts](00Informatik9/Abishirt/index.html)  
 ## Datenbanken
+
+### Einstieg in SQL
+[Webshop](00Informatik9/00Datenbanken/01Start/index.html)  
+
+
 ### Einfache Abfragen
 ***
 [w3schools.com: SELECT](https://www.w3schools.com/sql/exercise.asp?filename=exercise_select1)  

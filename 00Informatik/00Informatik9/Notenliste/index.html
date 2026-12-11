@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>Eine Notenverwaltung</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <h1 id="eine-notenverwaltung">Eine Notenverwaltung</h1>
+<h2 id="rohfassung">Rohfassung</h2>
+<p>Erstelle eine Tabelle nach diesem Muster:<br>
+<img src="Bild01.png" alt="alt text"><br>
+Verwende hierzu in folgenden Zellen spezielle Funktionen:</p>
+<table>
+<thead>
+<tr>
+<th>Zelle</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P2</td>
+<td>Mittelwert der Zellen B2 bis E2</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>Mittelwert der Zellen F2 bis O2</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>(P2*R2+Q2) geteilt durch die (R2+1)</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>Abrunden(S2;0)</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>Nachkomma-Teil wird aus S2 und T2 berechnet</td>
+</tr>
+<tr>
+<td>V2</td>
+<td>Wenn U2&lt;=0,5 ist, dann T2 sonst T2+1</td>
+</tr>
+</tbody>
+</table>
+<p>Kopiere die Funktionen in die Zeilen 3-15</p>
+<h2 id="elegantere-fassung">Elegantere Fassung</h2>
+<p><img src="Bild02.png" alt="alt text"></p>
+<p>Die Berechnungen sollen nur angezeigt werden, wenn Noten eingetragen sind. Hierzu verwenden wir bedingte Funktionen.</p>
+<table>
+<thead>
+<tr>
+<th>Zelle</th>
+<th>Bedingte Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P2</td>
+<td>Wenn B2=&quot;&quot;, dann &quot;&quot; sonst Berechnung (s.o.)</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>Wenn F2=&quot;&quot;, dann &quot;&quot; sonst Berechnung (s.o.)</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Wenn P2=&quot;&quot; oder Q2=&quot;&quot;, dann &quot;&quot; sonst Berechnung (s.o.)</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>Wenn S2=&quot;&quot;, dann &quot;&quot; sonst Berechnung (s.o)</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>Wenn T2=&quot;&quot;, dann &quot;&quot; sonst Berechnung (s.o)</td>
+</tr>
+<tr>
+<td>V2</td>
+<td>Wenn U2=&quot;&quot;, dann &quot;&quot; sonst Berechnung (s.o)</td>
+</tr>
+</tbody>
+</table>
+<p>Kopiere die Funktionen wieder über das gesamte Tabellenblatt.</p>
+<h2 id="ausblenden-unwichtiger-spalten">Ausblenden unwichtiger Spalten</h2>
+<p>Markiere die Spalten T und U und blende sie durch einen Rechtsklick aus.</p>
+<h2 id="formatieren-des-tabellenblatts">Formatieren des Tabellenblatts</h2>
+<ol>
+<li>Füge farbige Linien über Strg 1, Rahmen ein.</li>
+<li>Markiere den Bereich B1 bis E1 und verbinde die Zellen (Strg 1, Ausrichtung)</li>
+<li>Verbinde analog die Zellen F1 bis O1</li>
+</ol>
+
+            
+            
+        </body>
+        </html>
