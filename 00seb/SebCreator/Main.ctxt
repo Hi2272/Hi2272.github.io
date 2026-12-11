@@ -1,0 +1,27 @@
+#BlueJ class context
+#Fri Dec 11 08:02:07 CET 2026
+comment0.target=Main
+comment1.params=args
+comment1.target=void main(java.lang.String[])
+comment10.params=text
+comment10.target=java.lang.String escapeJson(java.lang.String)
+comment11.params=text
+comment11.target=java.lang.String unescapeJson(java.lang.String)
+comment12.params=text
+comment12.target=java.lang.String escapeHtml(java.lang.String)
+comment13.target=void clearQr()
+comment2.target=void createWindow()
+comment3.params=parent title
+comment3.target=java.io.File createUniqueFolder(java.io.File, java.lang.String)
+comment4.params=path
+comment4.target=java.lang.String getPathStartingAtHi2272(java.lang.String)
+comment5.params=name
+comment5.target=boolean isSafeFileName(java.lang.String)
+comment6.params=text
+comment6.target=java.awt.image.BufferedImage createQrCode(java.lang.String)
+comment7.params=parent
+comment7.target=void chooseDirectory(javax.swing.JFrame)
+comment8.target=java.lang.String loadDirectoryFromJson()
+comment9.params=directory
+comment9.target=boolean saveDirectoryToJson(java.lang.String)
+numComments=14

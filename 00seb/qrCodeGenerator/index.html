@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SEB-QR-Code erstellen</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>SEB-QR-Code erstellen</h1>
+    <p>
+      Gib den Namen deiner <code>.seb</code>-Datei ein. Daraus wird ein QR-Code
+      mit der Adresse <code>seb://hi2272.github.io/00seb/</code> und dem Dateinamen erstellt.
+    </p>
+
+    <form id="form">
+      <label for="filename">Name der SEB-Datei</label>
+      <input
+        id="filename"
+        name="filename"
+        type="text"
+        placeholder="z. B. pruefung.seb"
+        autocomplete="off"
+        required
+      >
+      <p class="hint">Die Endung <code>.seb</code> wird ergänzt, falls sie fehlt.</p>
+      <button type="submit">QR-Code erzeugen</button>
+    </form>
+
+    <section id="result" aria-live="polite" hidden>
+      <div id="qr" aria-label="Erzeugter QR-Code"></div>
+      <p id="address"></p>
+    </section>
+
+    <p id="message" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
